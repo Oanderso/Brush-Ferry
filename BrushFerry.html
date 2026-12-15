@@ -1,9 +1,12 @@
 <!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src blob: data:">
 <title>Brush Ferry · Brush converter</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-label%3D%22Paintbrush%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23165f54%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M33%2028%2049%2011a5%205%200%200%201%207%207L39%2035zM29%2032l7%207-4%205-10-10zM21%2037c-6%200-9%204-9%209%200%204-3%207-5%208%2010%202%2020%200%2023-7%202-5-3-10-9-10z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-label%3D%22Paintbrush%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23165f54%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M33%2028%2049%2011a5%205%200%200%201%207%207L39%2035zM29%2032l7%207-4%205-10-10zM21%2037c-6%200-9%204-9%209%200%204-3%207-5%208%2010%202%2020%200%2023-7%202-5-3-10-9-10z%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}body{background:#f6f5ef;color:#192e33;font:16px/1.55 system-ui;margin:5vh auto;padding:0 5%;max-width:940px}
 header,section,article{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header{justify-content:space-between;font-weight:bold;color:#136659;letter-spacing:1px}
+.brand{display:inline-flex;align-items:center;gap:10px}.brand img{width:32px;height:32px;flex:none}
 h1{font-size:clamp(28px,5vw,48px);letter-spacing:-.05em;margin:30px 0 0}p{margin:5px 0 22px}
 #zone{display:block;padding:32px 10px;text-align:center;border:2px dashed #70a99d;background:#e2f2e9;border-radius:18px;cursor:pointer}
 button,input,select{font:inherit;border:1px solid #bdcaca;border-radius:8px;padding:9px;max-width:100%;min-width:0}
@@ -15,7 +18,7 @@ article{background:white;padding:14px;border-radius:12px;margin:12px 0}article d
 em{display:block;color:#934518;font-style:normal;font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto}
 footer{border-top:1px solid #bccdc8;margin-top:28px;padding:15px 0}summary{cursor:pointer}output{font-weight:600}
 </style>
-<header>BRUSH FERRY <small>OFFLINE &nbsp; / &nbsp; 1.3</small></header>
+<header><span class="brand"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-label%3D%22Paintbrush%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23165f54%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M33%2028%2049%2011a5%205%200%200%201%207%207L39%2035zM29%2032l7%207-4%205-10-10zM21%2037c-6%200-9%204-9%209%200%204-3%207-5%208%2010%202%2020%200%2023-7%202-5-3-10-9-10z%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true">BRUSH FERRY</span><small>OFFLINE &nbsp; / &nbsp; 1.3.1</small></header>
 <h1>Brush Ferry</h1>
 <p>Convert Photoshop, Clip Studio Paint and Procreate brushes for Krita or Infinite Painter. Your files stay on this device.</p>
 <label id=zone><b>Choose brushes</b><input hidden style="display:none" type=file id=pick multiple accept=".abr,.sut,.brush,.brushset,.zip"><span style="margin-top:10px">or drop .abr, .sut, .brush, .brushset or .zip files here</span></label>
