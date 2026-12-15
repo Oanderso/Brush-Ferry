@@ -10,7 +10,7 @@ on:
       version:
         description: Release tag (for example v1.3)
         required: true
-        default: v1.3
+        default: v1.3.1
 
 permissions:
   contents: write
@@ -26,7 +26,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      RELEASE_TAG: ${{ inputs.version || 'v1.3' }}
+      RELEASE_TAG: ${{ inputs.version || 'v1.3.1' }}
       SOURCE_SHA: ${{ github.sha }}
     steps:
       - name: Download exact HTML from the triggering commit
@@ -46,12 +46,22 @@ jobs:
           test -s BrushFerry.html
           grep -qi '<!doctype html>' BrushFerry.html
           grep -q 'const binary=' BrushFerry.html
-          sha256sum BrushFerry.html > SHA256SUMS.txt
+          for asset in brush-ferry.svg brush-ferry.ico.b64; do
+            curl --fail --silent --show-error --location \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H 'Accept: application/vnd.github.raw+json' \
+              "$GITHUB_API_URL/repos/$GH_REPO/contents/assets/$asset?ref=$SOURCE_SHA" \
+              -o "$asset"
+            expected_asset=$(gh api "repos/$GH_REPO/contents/assets/$asset?ref=$SOURCE_SHA" --jq .sha)
+            test "$(git hash-object "$asset")" = "$expected_asset"
+          done
+          base64 --decode brush-ferry.ico.b64 > brush-ferry.ico
+          sha256sum BrushFerry.html brush-ferry.svg brush-ferry.ico > SHA256SUMS.txt
           if gh release view "$RELEASE_TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
             # Repair the initial release only when the existing tag refers to the same HTML.
             tagged_blob=$(gh api "repos/$GH_REPO/contents/BrushFerry.html?ref=$RELEASE_TAG" --jq .sha)
             test "$tagged_blob" = "$actual_blob" || { echo "Existing release has different HTML; choose a new tag."; exit 1; }
-            gh release upload "$RELEASE_TAG" BrushFerry.html SHA256SUMS.txt --repo "$GH_REPO" --clobber
+            gh release upload "$RELEASE_TAG" BrushFerry.html brush-ferry.svg brush-ferry.ico SHA256SUMS.txt --repo "$GH_REPO" --clobber
             exit 0
           fi
-          gh release create "$RELEASE_TAG" BrushFerry.html SHA256SUMS.txt --repo "$GH_REPO" --target "$SOURCE_SHA" --title "Brush Ferry $RELEASE_TAG" --notes "Download BrushFerry.html and open it locally in a browser on Windows or Linux. No installation or internet connection is required. Infinite Painter export remains experimental pending on-device validation."
+          gh release create "$RELEASE_TAG" BrushFerry.html brush-ferry.svg brush-ferry.ico SHA256SUMS.txt --repo "$GH_REPO" --target "$SOURCE_SHA" --title "Brush Ferry $RELEASE_TAG" --notes "Download BrushFerry.html and open it locally in a browser on Windows or Linux. No installation or internet connection is required. Includes a matching embedded paintbrush favicon, SVG icon and Windows shortcut ICO. Infinite Painter export remains experimental pending on-device validation."
