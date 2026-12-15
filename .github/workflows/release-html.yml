@@ -1,0 +1,46 @@
+name: Publish offline HTML
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/release-html.yml
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release tag (for example v1.3)
+        required: true
+        default: v1.3
+
+permissions:
+  contents: write
+
+concurrency:
+  group: brush-ferry-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_TAG: ${{ inputs.version || 'v1.3' }}
+      SOURCE_SHA: ${{ github.sha }}
+    steps:
+      - name: Download exact HTML from the triggering commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || { echo "Invalid release tag"; exit 1; }
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/BrushFerry.html?ref=$SOURCE_SHA" > BrushFerry.html
+          test -s BrushFerry.html
+          grep -qi '<!doctype html>' BrushFerry.html
+          grep -q 'const binary=' BrushFerry.html
+          sha256sum BrushFerry.html > SHA256SUMS.txt
+          if gh release view "$RELEASE_TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
+            echo "Release $RELEASE_TAG already exists. Use a new version tag for another release."
+            exit 1
+          fi
+          gh release create "$RELEASE_TAG" BrushFerry.html SHA256SUMS.txt --repo "$GH_REPO" --target "$SOURCE_SHA" --title "Brush Ferry $RELEASE_TAG" --notes "Download BrushFerry.html and open it locally in a browser on Windows or Linux. No installation or internet connection is required. Infinite Painter export remains experimental pending on-device validation."
