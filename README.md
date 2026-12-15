@@ -2,10 +2,16 @@
 
 Offline brush conversion for artists moving between Clip Studio Paint, Procreate, Photoshop, Krita and Infinite Painter.
 
-## Getting started
+## Download and run on Windows or Linux
 
-1. Download [Brush Ferry v1.3 (HTML)](https://raw.githubusercontent.com/Oanderso/Brush-Ferry/main/BrushFerry.html).
-2. Save it as `BrushFerry.html` and open it in a current browser (Chrome, Edge or Firefox). No installation, server or internet connection is needed after download.
+[Get the standalone HTML from GitHub](https://github.com/Oanderso/Brush-Ferry/blob/main/BrushFerry.html) — click the **Download raw file** button near the top of the file view. Alternatively, [open the raw HTML](https://raw.githubusercontent.com/Oanderso/Brush-Ferry/main/BrushFerry.html) and save it to disk as `BrushFerry.html`.
+
+GitHub Releases, when published, are available [here](https://github.com/Oanderso/Brush-Ferry/releases). Each release contains the HTML and its SHA-256 checksum.
+
+### Getting started
+
+1. Download and save `BrushFerry.html`.
+2. Double-click the saved file in Windows File Explorer or your Linux file manager, or open it using your browser's Open File dialog (Ctrl+O). Chrome or Edge/Chromium are recommended. No installation, server or internet connection is needed after download.
 3. Choose or drag in your brush files. Preview the results, optionally rename or deselect individual brushes, set the output format and collection name, then click Save.
 4. Import the resulting file into your drawing app.
 
