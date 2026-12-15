@@ -1,12 +1,16 @@
 # Brush Ferry
 
+![Brush Ferry paintbrush icon](assets/brush-ferry.svg)
+
 Offline brush conversion for artists moving between Clip Studio Paint, Procreate, Photoshop, Krita and Infinite Painter.
 
 ## Download and run on Windows or Linux
 
 [Get the standalone HTML from GitHub](https://github.com/Oanderso/Brush-Ferry/blob/main/BrushFerry.html) — click the **Download raw file** button near the top of the file view. Alternatively, [open the raw HTML](https://raw.githubusercontent.com/Oanderso/Brush-Ferry/main/BrushFerry.html) and save it to disk as `BrushFerry.html`.
 
-GitHub Releases, when published, are available [here](https://github.com/Oanderso/Brush-Ferry/releases). Each release contains the HTML and its SHA-256 checksum.
+GitHub Releases, when published, are available [here](https://github.com/Oanderso/Brush-Ferry/releases). Each release contains the HTML and its SHA-256 checksum. Starting with v1.3.1, releases also include the standalone SVG paintbrush icon and a multi-resolution Windows ICO icon.
+
+The app header and browser tab favicon use the same embedded paintbrush artwork. The HTML remains offline and self-contained. For a Windows desktop shortcut, use Properties → Change Icon and select the downloaded `brush-ferry.ico`. On Linux, use the SVG as the icon for your desktop launcher. The file manager may continue to show its normal HTML file icon.
 
 ### Getting started
 
